@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Pomodoro Timer</h1>
+    <div class="mode-label" id="modeLabel">Work Session</div>
+
+    <div class="notification" id="notification"></div>
+
+    <div class="timer" id="timer">25:00</div>
+    <div class="session-info" id="sessionInfo">Session 1</div>
+
+    <div class="controls">
+        <button id="startBtn" onclick="toggleTimer()">Start</button>
+        <button id="resetBtn" onclick="resetTimer()">Reset</button>
+    </div>
+
+    <div class="settings">
+        <h3>Settings (minutes)</h3>
+        <div class="setting-row">
+            <label>Work Duration</label>
+            <input type="number" id="workMin" value="25" min="1" max="60" onchange="resetTimer()">
+        </div>
+        <div class="setting-row">
+            <label>Short Break</label>
+            <input type="number" id="shortBreak" value="5" min="1" max="30" onchange="resetTimer()">
+        </div>
+        <div class="setting-row">
+            <label>Long Break</label>
+            <input type="number" id="longBreak" value="15" min="1" max="60" onchange="resetTimer()">
+        </div>
+        <div class="setting-row">
+            <label>Sessions before long break</label>
+            <input type="number" id="sessionsCount" value="4" min="1" max="10" onchange="resetTimer()">
+        </div>
+    </div>
+
+    <div class="score-section">
+        <h3>Dolphins vs Koalas</h3>
+        <div class="score-inputs">
+            <div class="score-row">
+                <label>Dolphins</label>
+                <input type="number" id="d1" placeholder="R1" value="44">
+                <input type="number" id="d2" placeholder="R2" value="23">
+                <input type="number" id="d3" placeholder="R3" value="71">
+            </div>
+            <div class="score-row">
+                <label>Koalas</label>
+                <input type="number" id="k1" placeholder="R1" value="65">
+                <input type="number" id="k2" placeholder="R2" value="54">
+                <input type="number" id="k3" placeholder="R3" value="49">
+            </div>
+        </div>
+        <button id="checkBtn" onclick="checkWinner()">Check Winner</button>
+        <div id="scoreResult"></div>
+    </div>
+
+    <div class="extra-section">
+        <h3>Tip Calculator</h3>
+        <input type="number" id="billAmount" placeholder="Bill amount ($)">
+        <select id="tipPercent">
+            <option value="10">10% - Okay</option>
+            <option value="15">15% - Good</option>
+            <option value="20" selected>20% - Great</option>
+            <option value="25">25% - Excellent</option>
+        </select>
+        <input type="number" id="splitCount" placeholder="Split between (people)" value="1">
+        <button onclick="calcTip()">Calculate Tip</button>
+        <div class="result-box" id="tipResult"></div>
+    </div>
+
+    <div class="extra-section">
+        <h3>BMI Calculator</h3>
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <button onclick="calcBMI()">Calculate BMI</button>
+        <div class="result-box" id="bmiResult"></div>
+    </div>
+
+    <div class="extra-section">
+        <h3>To-Do List</h3>
+        <input type="text" id="todoInput" placeholder="Add a task..." onkeydown="if(event.key==='Enter') addTodo()">
+        <button onclick="addTodo()">Add Task</button>
+        <ul class="todo-list" id="todoList"></ul>
+    </div>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
